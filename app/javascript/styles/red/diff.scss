@@ -64,3 +64,10 @@ html {
 .notification-bar-action {
   color: $highlight-text-color;
 }
+
+// 4.3+: columns use --background-color (8% darker than the base) instead of the base
+// colour itself, which turns the red-brown CRT panels near-black. Restore the 4.2 look.
+:root {
+  --background-color: #{$ui-base-color};
+  --background-color-tint: #{rgba($ui-base-color, 0.9)};
+}
