@@ -71,3 +71,13 @@ html {
   --background-color: #{$ui-base-color};
   --background-color-tint: #{rgba($ui-base-color, 0.9)};
 }
+
+// 4.3+: body and columns share --background-color. Keep 4.2's black surround
+// around the layout while the main column stays red-brown.
+body.app-body {
+  background: $black;
+}
+
+.columns-area__panels__main {
+  background: var(--background-color);
+}
