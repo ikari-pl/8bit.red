@@ -3,6 +3,10 @@
 
 html {
   scrollbar-color: lighten($ui-base-color, 50%) darken($ui-base-color, 50%);
+
+  // native checkboxes, radios and file inputs otherwise render light with a blue accent
+  color-scheme: dark;
+  accent-color: $ui-highlight-color;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -22,6 +26,11 @@ html {
   }
 }
 
+// Form fields get their own surface so they never blend into the form behind them.
+// always darker than the form: the page colour pushed 55% towards black
+$field-background-color: mix($ui-base-color, $black, 45%) !default;
+$field-border-color: lighten($ui-base-color, 32%) !default;
+
 // by default borders on inputs are darker, that would make them invisible
 .simple_form {
   input[type='text'],
@@ -33,13 +42,38 @@ html {
   textarea {
     font-size: 1rem;
     color: $primary-text-color;
-    background: darken($ui-base-color, 20%);
-    border: 1px solid lighten($ui-base-color, 24%) !important;
+    background: $field-background-color;
+    border: 1px solid $field-border-color !important;
+  }
+
+  // selects only had the 1.07:1 upstream border
+  select {
+    background-color: $field-background-color;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14.933 18.467' height='19.698' width='15.929'><path d='M3.467 14.967l-3.393-3.5H14.86l-3.392 3.5c-1.866 1.925-3.666 3.5-4 3.5-.335 0-2.135-1.575-4-3.5zm.266-11.234L7.467 0 11.2 3.733l3.733 3.734H0l3.733-3.734z' fill='#{hex-color($darker-text-color)}'/></svg>");
+    border: 1px solid $field-border-color !important;
+  }
+
+  // the !important border above also cancelled upstream's focus border colour
+  input[type='text'],
+  input[type='number'],
+  input[type='email'],
+  input[type='password'],
+  input[type='url'],
+  input[type='datetime-local'],
+  textarea,
+  select {
+    &:focus {
+      border-color: $ui-button-focus-outline-color !important;
+    }
   }
 }
 
 .compose-panel {
   background: $simple-background-color;
+
+  // upstream has no panel background, so its contents sit flush against the edge
+  box-sizing: border-box;
+  padding-inline: 10px;
 
   .compose-form__autosuggest-wrapper {
     background: darken($simple-background-color, 20%);
@@ -51,12 +85,17 @@ html {
   .spoiler-input__input,
   .compose-form__modifiers {
     font-size: 1rem;
-    color: mix($classic-primary-color, $simple-background-color, 95%);
+    // not $classic-primary-color: upstream's variables.scss redefines the
+    // $classic-* values (without !default) once 'application' is imported,
+    // so down here it is Mastodon's blue-grey again
+    color: mix($ui-primary-color, $simple-background-color, 95%);
     background: darken($simple-background-color, 50%);
   }
 
-  textarea.autosuggest-textarea__textarea::placeholder {
-    color: mix($classic-primary-color, $simple-background-color, 25%);
+  textarea.autosuggest-textarea__textarea::placeholder,
+  .spoiler-input__input::placeholder {
+    color: mix($ui-primary-color, $simple-background-color, 60%);
+    opacity: 1;
   }
 }
 
@@ -70,6 +109,11 @@ html {
 :root {
   --background-color: #{$ui-base-color};
   --background-color-tint: #{rgba($ui-base-color, 0.9)};
+
+  // lighten(base, 4%) is 1.07:1 against the column, so separators vanish
+  --background-border-color: #{lighten($ui-base-color, 14%)};
+  --dropdown-border-color: #{lighten($ui-base-color, 14%)};
+  --modal-border-color: #{lighten($ui-base-color, 14%)};
 }
 
 // 4.3+: body and columns share --background-color. Keep 4.2's black surround
@@ -80,4 +124,129 @@ body.app-body {
 
 .columns-area__panels__main {
   background: var(--background-color);
+}
+
+// Keyboard focus. Upstream marks a focused post with a 5% highlight tint,
+// which is invisible with this palette, and leaves links on the browser default.
+.focusable:focus-visible {
+  outline: $ui-button-focus-outline;
+  outline-offset: -2px;
+  background: rgba($ui-highlight-color, 0.2);
+}
+
+a:focus-visible {
+  outline: $ui-button-focus-outline;
+  outline-offset: 1px;
+}
+
+// $ui-highlight-color (#990200) is a fill colour. Upstream also uses it, or a
+// slightly lighter shade, as text and icon colour, where it is 2.3-3.2:1.
+.account__header__bio .account__header__fields a,
+.status__wrapper--filtered__button,
+.upload-progress .icon,
+.circular-progress {
+  color: $highlight-text-color;
+}
+
+// upstream pairs $simple-background-color with $inverted-text-color (dark on dark here)
+.pagination .current {
+  color: $primary-text-color;
+  background: $ui-highlight-color;
+}
+
+.status-check-box__status .detailed-status__display-name {
+  color: $darker-text-color;
+}
+
+.batch-table__row--muted {
+  &,
+  .accounts-table,
+  .accounts-table a,
+  .accounts-table strong,
+  .accounts-table tbody td.accounts-table__extra,
+  .accounts-table__count,
+  .accounts-table__count small {
+    color: mix($ui-primary-color, $simple-background-color, 60%);
+  }
+}
+
+// White labels on $error-red are 4.2:1 and on lime 1.3:1
+.simple_form .block-button.negative,
+.simple_form .button.negative,
+.simple_form button.negative {
+  background: darken($error-red, 6%);
+}
+
+.button.button-tertiary.button--destructive,
+.report-dialog-modal .button.button-secondary {
+  &:active,
+  &:focus,
+  &:hover {
+    background: darken($error-red, 6%);
+  }
+}
+
+.button.button-secondary.button--destructive {
+  &:active,
+  &:focus,
+  &:hover {
+    color: $error-red;
+    border-color: $error-red;
+  }
+}
+
+.button.button-tertiary.button--confirmation {
+  &:active,
+  &:focus,
+  &:hover {
+    color: $black;
+  }
+}
+
+// Disabled buttons were a pale #d0c0c0 slab with a white label: the brightest
+// thing on screen, and unreadable. Make them recede instead.
+.button:disabled,
+.button.disabled,
+.simple_form .button:disabled:hover,
+.simple_form .block-button:disabled:hover,
+.simple_form button:disabled:hover {
+  color: mix($ui-primary-color, $simple-background-color, 60%);
+  background-color: lighten($ui-base-color, 14%);
+}
+
+.report-dialog-modal .status__content__spoiler-link {
+  color: $inverted-text-color; // white on #d0c0c0 was 1.75:1
+}
+
+// Hashtags and mentions were #e8dada next to white body text
+.status__content,
+.reply-indicator__content,
+.account__header__content {
+  a.mention,
+  a.hashtag {
+    color: lighten($highlight-text-color, 14%);
+  }
+}
+
+// 4.3+: leftovers that bypass the palette
+.notification-bar {
+  border-color: var(--background-border-color); // was a blue-grey from $classic-base-color
+}
+
+.compose-form__poll select {
+  font-family: inherit; // poll duration/style pickers fell back to the system sans
+}
+
+// Settings/admin sidebar: same panel colour as the timeline's left panel,
+// so the navigation reads as its own surface next to the form.
+.admin-wrapper {
+  .sidebar-wrapper__inner,
+  .sidebar__toggle,
+  .sidebar > ul.visible {
+    background: $simple-background-color;
+  }
+
+  .sidebar-wrapper__inner {
+    border-inline-end: 1px solid var(--background-border-color);
+  }
 }

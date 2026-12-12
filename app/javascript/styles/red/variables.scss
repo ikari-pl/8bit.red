@@ -20,8 +20,10 @@ $ui-secondary-color: $classic-secondary-color !default; // Lightest
 $ui-highlight-color: $classic-highlight-color !default;
 $ui-button-color: $white !default;
 $ui-button-background-color: $classic-highlight-color !default;
-$ui-button-focus-background-color: crimson !default;
-$ui-button-focus-outline-color: red !default;
+// hover/active fill stays in the theme's orange-red family (crimson leans pink)
+$ui-button-focus-background-color: lighten($classic-highlight-color, 8%) !default;
+// amber ring: >= 4.6:1 on the column, the compose panel and the red buttons alike
+$ui-button-focus-outline-color: $warning-red !default;
 $ui-button-focus-outline: solid 2px $ui-button-focus-outline-color !default;
 
 $ui-button-secondary-color: #a03000 !default;
@@ -40,7 +42,8 @@ $red-600: darken($error-red, 10%) !default;
 
 $ui-button-tertiary-color: lighten($classic-highlight-color, 20%) !default;
 $ui-button-tertiary-border-color: lighten($ui-button-tertiary-color, 20%) !default;
-$ui-button-tertiary-focus-background-color: lighten($ui-button-tertiary-color, 30%) !default;
+// was lighten(tertiary, 30%): pink #ff9a99 under a white label (2.0:1)
+$ui-button-tertiary-focus-background-color: $classic-highlight-color !default;
 $ui-button-tertiary-focus-color: $white !default;
 
 
@@ -66,7 +69,7 @@ $ui-highlight-color: $classic-highlight-color !default;
 // Variables for texts
 $primary-text-color: $white !default;
 $darker-text-color: $ui-primary-color !default;
-$dark-text-color: grayscale($ui-primary-color) !default;
+$dark-text-color: darken($ui-primary-color, 6%) !default; // warm, not neutral grey
 $secondary-text-color: $ui-secondary-color !default;
 $highlight-text-color: #ff6040; // saturate($ui-primary-color, 50%) !default;
 $action-button-color: $ui-base-lighter-color !default;
