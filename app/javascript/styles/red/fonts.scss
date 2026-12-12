@@ -76,17 +76,14 @@ body.ui-font-toshiba {
 
 body.ui-font-monaspace-krypton {
   --ui-font: 'ui-monaspace-krypton', #{$ui-font-fallback};
-  --ui-font-size: 15px;
 }
 
 body.ui-font-monaspace-neon {
   --ui-font: 'ui-monaspace-neon', #{$ui-font-fallback};
-  --ui-font-size: 15px;
 }
 
 body.ui-font-monaspace-xenon {
   --ui-font: 'ui-monaspace-xenon', #{$ui-font-fallback};
-  --ui-font-size: 15px;
 }
 
 // Iosevka Aile/Etoile are proportional, so code keeps a monospaced face
@@ -102,6 +99,23 @@ body.ui-font-iosevka-etoile {
 
 body {
   font-size: var(--ui-font-size);
+}
+
+// Same visual size whichever font is picked. Mastodon sets fixed px sizes
+// everywhere, so instead of resizing we normalise the x-height: outline fonts
+// are scaled so lowercase letters match AST Premium's (0.421 of the font
+// size; Monaspace and Iosevka are ~0.52, i.e. ~23% larger at the same px;
+// Toshiba TxL is 0.50). Toshiba is included: Mastodon draws most text at
+// 13-15px, already off the 16px grid the bitmap fonts were drawn for.
+$ui-font-x-height: 0.421;
+
+body.ui-font-toshiba,
+body.ui-font-monaspace-krypton,
+body.ui-font-monaspace-neon,
+body.ui-font-monaspace-xenon,
+body.ui-font-iosevka-aile,
+body.ui-font-iosevka-etoile {
+  font-size-adjust: $ui-font-x-height;
 }
 
 // Bitmap fonts have a single weight; faux bold smears them. Outline fonts
