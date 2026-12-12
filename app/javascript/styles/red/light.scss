@@ -1,0 +1,114 @@
+// Shared light-mode base for the 8bit.red themes.
+//
+// A light theme file (red-light.scss etc.) sets the $light-* palette below
+// and imports this file. It follows upstream's mastodon-light: Sass's
+// darken()/lighten() are inverted, so the shared red/diff.scss rules flip to
+// light without being duplicated. Body text is black on near-white.
+//
+//   $light-surface       columns, cards (lightest)
+//   $light-panel         side panels, settings sidebar
+//   $light-surround      page background around the layout
+//   $light-field         form fields (a step darker than the surface)
+//   $light-field-border
+//   $light-ink           secondary text (names, labels)
+//   $light-ink-2         tertiary text (timestamps, hints, icons)
+//   $light-muted         decorative mid tone (never used for text)
+//   $light-accent        button fill under white labels
+//   $light-link          links, hashtags, mentions on the surface
+//   $light-focus         focus ring
+@use 'sass:color';
+
+$black: #000000;
+$white: #ffffff;
+
+$classic-base-color: $light-ink;
+$classic-primary-color: $light-muted;
+$classic-secondary-color: $light-surface;
+$classic-highlight-color: $light-accent;
+
+$success-green: #2f7a45;
+$gold-star: #9a6700;
+$warning-red: $light-focus;
+$error-red: #b31800; // #f32100 is 3.6:1 on the light surface
+$base-overlay-background: $white;
+$valid-value-color: $success-green;
+
+$ui-base-color: $light-surface;
+$ui-base-lighter-color: $light-muted;
+$ui-primary-color: $light-muted;
+$ui-secondary-color: $light-ink;
+$ui-highlight-color: $light-accent;
+
+$ui-button-color: $white;
+$ui-button-background-color: $light-accent;
+$ui-button-focus-background-color: color.adjust($light-accent, $lightness: -7%);
+$ui-button-focus-outline-color: $light-focus;
+$ui-button-secondary-color: $light-link;
+$ui-button-secondary-border-color: $light-link;
+$ui-button-secondary-focus-background-color: $light-panel;
+$ui-button-secondary-focus-border-color: $light-link;
+$ui-button-secondary-focus-color: $light-link;
+$ui-button-tertiary-color: $light-link;
+$ui-button-tertiary-border-color: $light-link;
+$ui-button-tertiary-focus-background-color: $light-panel;
+$ui-button-tertiary-focus-color: $light-link;
+$ui-button-icon-hover-background-color: rgba($light-accent, 12%);
+
+$primary-text-color: $black;
+$darker-text-color: $light-ink;
+$secondary-text-color: $light-ink;
+$highlight-text-color: $light-link;
+$dark-text-color: $light-ink-2;
+$action-button-color: $light-ink-2;
+$passive-text-color: $gold-star;
+$active-passive-text-color: $black;
+$inverted-text-color: $black;
+$lighter-text-color: $light-ink;
+$light-text-color: $light-ink-2;
+$account-background-color: $white;
+
+$simple-background-color: $light-panel;
+$field-background-color: $light-field;
+$field-border-color: $light-field-border;
+$page-surround-color: $light-surround;
+$color-scheme: light;
+$placeholder-color: mix($light-ink-2, $light-surface, 75%);
+
+$emojis-requiring-inversion: 'chains';
+
+// Invert darkened and lightened colors (as upstream mastodon-light does)
+@function darken($color, $amount) {
+  @return hsl(
+    hue($color),
+    color.channel($color, 'saturation', $space: hsl),
+    color.channel($color, 'lightness', $space: hsl) + $amount
+  );
+}
+
+@function lighten($color, $amount) {
+  @return hsl(
+    hue($color),
+    color.channel($color, 'saturation', $space: hsl),
+    color.channel($color, 'lightness', $space: hsl) - $amount
+  );
+}
+
+body {
+  --dropdown-border-color: #{$light-field-border};
+  --dropdown-background-color: #{$white};
+  --modal-border-color: #{$light-field-border};
+  --modal-background-color: var(--background-color-tint);
+  --background-filter: blur(10px);
+  --on-surface-color: #{transparentize($light-ink, 0.92)};
+}
+
+@import 'variables';
+@import '../fonts/VileR';
+@import '../application';
+@import '../mastodon-light/diff';
+@import 'diff';
+@import 'fonts';
+
+h1 {
+  font-size: 2rem;
+}

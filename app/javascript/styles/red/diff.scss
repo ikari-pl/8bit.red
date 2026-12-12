@@ -1,11 +1,16 @@
 // Notes!
 // Sass color functions, "darken" and "lighten" are automatically replaced.
 
+// Light variants (red/light.scss) override these
+$color-scheme: dark !default;
+$page-surround-color: $black !default;
+$placeholder-color: mix($ui-primary-color, $simple-background-color, 60%) !default;
+
 html {
   scrollbar-color: lighten($ui-base-color, 50%) darken($ui-base-color, 50%);
 
   // native checkboxes, radios and file inputs otherwise render light with a blue accent
-  color-scheme: dark;
+  color-scheme: $color-scheme;
   accent-color: $ui-highlight-color;
 }
 
@@ -94,7 +99,7 @@ $field-border-color: lighten($ui-base-color, 32%) !default;
 
   textarea.autosuggest-textarea__textarea::placeholder,
   .spoiler-input__input::placeholder {
-    color: mix($ui-primary-color, $simple-background-color, 60%);
+    color: $placeholder-color;
     opacity: 1;
   }
 }
@@ -119,7 +124,7 @@ $field-border-color: lighten($ui-base-color, 32%) !default;
 // 4.3+: body and columns share --background-color. Keep 4.2's black surround
 // around the layout while the main column stays red-brown.
 body.app-body {
-  background: $black;
+  background: $page-surround-color;
 }
 
 .columns-area__panels__main {

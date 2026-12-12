@@ -2,10 +2,11 @@
 
 module ThemeHelper
   def theme_style_tags(theme)
-    if theme == 'system'
+    if (pair = Themes::AUTO_THEMES[theme])
+      light, dark = pair
       ''.html_safe.tap do |tags|
-        tags << stylesheet_pack_tag('mastodon-light', media: 'not all and (prefers-color-scheme: dark)', crossorigin: 'anonymous')
-        tags << stylesheet_pack_tag('default', media: '(prefers-color-scheme: dark)', crossorigin: 'anonymous')
+        tags << stylesheet_pack_tag(light, media: 'not all and (prefers-color-scheme: dark)', crossorigin: 'anonymous')
+        tags << stylesheet_pack_tag(dark, media: '(prefers-color-scheme: dark)', crossorigin: 'anonymous')
       end
     else
       stylesheet_pack_tag theme, media: 'all', crossorigin: 'anonymous'
@@ -13,7 +14,7 @@ module ThemeHelper
   end
 
   def theme_color_tags(theme)
-    if theme == 'system'
+    if Themes::AUTO_THEMES.key?(theme)
       ''.html_safe.tap do |tags|
         tags << tag.meta(name: 'theme-color', content: Themes::THEME_COLORS[:dark], media: '(prefers-color-scheme: dark)')
         tags << tag.meta(name: 'theme-color', content: Themes::THEME_COLORS[:light], media: '(prefers-color-scheme: light)')
@@ -26,6 +27,6 @@ module ThemeHelper
   private
 
   def theme_color_for(theme)
-    theme == 'mastodon-light' ? Themes::THEME_COLORS[:light] : Themes::THEME_COLORS[:dark]
+    Themes.light?(theme) ? Themes::THEME_COLORS[:light] : Themes::THEME_COLORS[:dark]
   end
 end
