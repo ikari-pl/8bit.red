@@ -30,6 +30,14 @@
                  label: I18n.t('simple_form.labels.defaults.setting_theme'),
                  wrapper: :with_label
 
+      = ff.input :'web.ui_font',
+                 collection: UserSettings.definition_for(:'web.ui_font').in,
+                 hint: I18n.t('simple_form.hints.defaults.setting_ui_font'),
+                 include_blank: false,
+                 label_method: ->(font) { I18n.t("simple_form.labels.defaults.setting_ui_font_#{font.underscore}") },
+                 label: I18n.t('simple_form.labels.defaults.setting_ui_font'),
+                 wrapper: :with_label
+
   - unless I18n.locale == :en
     .flash-message.translation-prompt
       #{t 'appearance.localization.body'} #{content_tag(:a, t('appearance.localization.guide_link_text'), href: t('appearance.localization.guide_link'), target: '_blank', rel: 'noopener')}

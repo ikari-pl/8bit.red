@@ -60,6 +60,7 @@ en:
         setting_display_media_default: Hide media marked as sensitive
         setting_display_media_hide_all: Always hide media
         setting_display_media_show_all: Always show media
+        setting_ui_font: Monaspace and Iosevka cover Greek, Cyrillic and Vietnamese too; scripts a font lacks fall back to your system font.
         setting_use_blurhash: Gradients are based on the colors of the hidden visuals but obfuscate any details
         setting_use_pending_items: Hide timeline updates behind a click instead of automatically scrolling the feed
         username: You can use letters, numbers, and underscores
@@ -225,6 +226,14 @@ en:
         setting_system_font_ui: Use system's default font
         setting_theme: Site theme
         setting_trends: Show today's trends
+        setting_ui_font: Interface font
+        setting_ui_font_ast: AST Premium Exec (bitmap, default)
+        setting_ui_font_iosevka_aile: Iosevka Aile (proportional)
+        setting_ui_font_iosevka_etoile: Iosevka Etoile (proportional, slab serif)
+        setting_ui_font_monaspace_krypton: Monaspace Krypton (mono)
+        setting_ui_font_monaspace_neon: Monaspace Neon (mono)
+        setting_ui_font_monaspace_xenon: Monaspace Xenon (mono, slab serif)
+        setting_ui_font_toshiba: Toshiba TxL (bitmap)
         setting_unfollow_modal: Show confirmation dialog before unfollowing someone
         setting_use_blurhash: Show colorful gradients for hidden media
         setting_use_pending_items: Slow mode

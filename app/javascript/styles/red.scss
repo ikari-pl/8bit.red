@@ -3,15 +3,8 @@
 @import 'application';
 
 @import 'red/diff';
-
-body {
-  font-size: 16px;
-}
+@import 'red/fonts';
 
 h1 {
   font-size: 2rem;
-}
-
-* {
-  font-weight: normal !important;
 }

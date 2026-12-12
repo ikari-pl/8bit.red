@@ -43,6 +43,10 @@ module User::HasSettings
     settings['web.use_system_font']
   end
 
+  def setting_ui_font
+    settings['web.ui_font']
+  end
+
   def setting_noindex
     settings['noindex']
   end
