@@ -1,0 +1,16 @@
+// 8bit.red Smoke: warm charcoal surfaces, red kept for actions and links.
+// Only colours change; everything else (fixes, fonts) comes from red.scss.
+$classic-base-color: #141111;
+$classic-primary-color: #ece6e4;
+$classic-secondary-color: #f8f4f3;
+$classic-highlight-color: #c0151d;
+$highlight-text-color: #ff5f52;
+$simple-background-color: #1c1919;
+$action-button-color: #bfb8b6;
+$field-border-color: #575252;
+$ui-button-secondary-color: #ff5f52;
+$ui-button-secondary-border-color: #c0151d;
+$ui-button-secondary-focus-background-color: #2a1414;
+$ui-button-secondary-focus-border-color: #ff5f52;
+
+@import 'red';

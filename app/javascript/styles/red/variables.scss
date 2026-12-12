@@ -9,10 +9,10 @@ $gold-star: #ca8f04 !default; // Dark Goldenrod
 $red-bookmark: $warning-red;
 
 // Values from the classic Mastodon UI
-$classic-base-color: #180101; // Xiketic
-$classic-primary-color: #d0c0c0; // Echo Blue
-$classic-secondary-color: #e8dada; // Pattens Blue
-$classic-highlight-color: #990200; // Dark Red
+$classic-base-color: #180101 !default; // Xiketic
+$classic-primary-color: #d0c0c0 !default; // Echo Blue
+$classic-secondary-color: #e8dada !default; // Pattens Blue
+$classic-highlight-color: #990200 !default; // Dark Red
 
 // buttons
 $ui-primary-color: $classic-primary-color !default; // Lighter
@@ -71,7 +71,7 @@ $primary-text-color: $white !default;
 $darker-text-color: $ui-primary-color !default;
 $dark-text-color: darken($ui-primary-color, 6%) !default; // warm, not neutral grey
 $secondary-text-color: $ui-secondary-color !default;
-$highlight-text-color: #ff6040; // saturate($ui-primary-color, 50%) !default;
+$highlight-text-color: #ff6040 !default; // was saturate($ui-primary-color, 50%)
 $action-button-color: $ui-base-lighter-color !default;
 $passive-text-color: $gold-star !default;
 $active-passive-text-color: $white !default;

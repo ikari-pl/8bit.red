@@ -1,4 +1,6 @@
 red: styles/red.scss
+red-wine: styles/red-wine.scss
+red-smoke: styles/red-smoke.scss
 default: styles/application.scss
 contrast: styles/contrast.scss
 mastodon-light: styles/mastodon-light.scss

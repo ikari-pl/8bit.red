@@ -1,0 +1,16 @@
+// 8bit.red Wine: the red theme at half the saturation, near-white text.
+// Only colours change; everything else (fixes, fonts) comes from red.scss.
+$classic-base-color: #130808;
+$classic-primary-color: #ece2e2;
+$classic-secondary-color: #f7f1f1;
+$classic-highlight-color: #a3141b;
+$highlight-text-color: #ff6a5c;
+$simple-background-color: #1f0d0d;
+$action-button-color: #c9b3b3;
+$field-border-color: #5c3434;
+$ui-button-secondary-color: #e0483e;
+$ui-button-secondary-border-color: #c8342b;
+$ui-button-secondary-focus-background-color: #2a0c0c;
+$ui-button-secondary-focus-border-color: #e0483e;
+
+@import 'red';
