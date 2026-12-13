@@ -1793,6 +1793,9 @@ pl:
     lime: Limonkowy
     orange: Pomarańczowy
     pink: Różowy
+    red: Czerwony
+    smoke: Dym
+    wine: Wino
   contrast:
     auto: Automatyczny
     high: Wysoki
@@ -2628,6 +2631,7 @@ pl:
     review_link: Przeglądnij Warunki Korzystania
     title: Warunki korzystania z %{domain} zmieniają się
   themes:
+    8bitred: 8bit.red
     default: Mastodon
   time:
     formats:

@@ -19,6 +19,9 @@
     // Ignore config YAML files that include ERB/ruby code
     "config/email.yml",
 
+    // Vendored font licences (8bit.red) stay verbatim
+    "/app/javascript/fonts",
+
     // Vendored CSS
     "app/javascript/styles/mastodon/reset.scss",
 

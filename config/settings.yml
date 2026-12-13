@@ -2,7 +2,7 @@
 # important settings can be changed from the admin interface.
 
 defaults: &defaults
-  site_title: Mastodon
+  site_title: The 8bit red mastodon
   site_short_description: ''
   site_description: ''
   site_extended_description: ''
@@ -20,8 +20,8 @@ defaults: &defaults
   postpone_confirmation_emails: false
   preview_sensitive_media: false
   noindex: false
-  theme: 'default'
-  theme_color: 'indigo'
+  theme: '8bitred'
+  theme_color: 'red'
   thumbnail_description: ''
   trends: true
   trendable_by_default: false

@@ -6,3 +6,9 @@ default:
     - pink
     - orange
     - cyan
+8bitred:
+  path: styles/8bitred.scss
+  colors:
+    - red
+    - wine
+    - smoke

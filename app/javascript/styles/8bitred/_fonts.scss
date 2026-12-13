@@ -1,0 +1,108 @@
+// UI font picker (Preferences › Appearance › Interface font).
+// ApplicationHelper#html_classes adds `ui-font-<key>` to <html>; each rule
+// sets upstream's --font-body/--font-heading/--font-monospace. Browsers only
+// download an @font-face that is used, so visitors fetch just their font.
+// Keys must match UserSettings `web.ui_font`. Upstream's "Use system font"
+// (html.system-font) still wins.
+
+// Monaspace (OFL, https://github.com/githubnext/monaspace) - variable fonts
+@font-face {
+  font-family: ui-monaspace-krypton;
+  src: url('../../fonts/Monaspace/MonaspaceVar-Krypton.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: ui-monaspace-neon;
+  src: url('../../fonts/Monaspace/MonaspaceVar-Neon.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: ui-monaspace-xenon;
+  src: url('../../fonts/Monaspace/MonaspaceVar-Xenon.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+// Iosevka Aile / Etoile (OFL, https://github.com/be5invis/Iosevka)
+@font-face {
+  font-family: ui-iosevka-aile;
+  src: url('../../fonts/IosevkaAile/IosevkaAile-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: ui-iosevka-aile;
+  src: url('../../fonts/IosevkaAile/IosevkaAile-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: ui-iosevka-etoile;
+  src: url('../../fonts/IosevkaEtoile/IosevkaEtoile-Regular.woff2')
+    format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: ui-iosevka-etoile;
+  src: url('../../fonts/IosevkaEtoile/IosevkaEtoile-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+$fallback: system-ui, sans-serif;
+
+// Retro default for everyone (also logged-out visitors, who get no class)
+html:not(.system-font) {
+  --font-body: retro-font-ast-premium, #{$fallback};
+  --font-heading: retro-font-ast-premium, #{$fallback};
+  --font-monospace: retro-font-ast-premium, monospace;
+
+  &.ui-font-toshiba {
+    --font-body: retro-font-toshiba-txl, #{$fallback};
+    --font-heading: retro-font-toshiba-txl, #{$fallback};
+    --font-monospace: retro-font-toshiba-txl, monospace;
+  }
+
+  @each $face in krypton, neon, xenon {
+    &.ui-font-monaspace-#{$face} {
+      --font-body: ui-monaspace-#{$face}, #{$fallback};
+      --font-heading: ui-monaspace-#{$face}, #{$fallback};
+      --font-monospace: ui-monaspace-#{$face}, monospace;
+    }
+  }
+
+  // Iosevka Aile/Etoile are proportional, so code keeps a monospaced face
+  @each $face in aile, etoile {
+    &.ui-font-iosevka-#{$face} {
+      --font-body: ui-iosevka-#{$face}, #{$fallback};
+      --font-heading: ui-iosevka-#{$face}, #{$fallback};
+      --font-monospace: ui-monaspace-krypton, monospace;
+    }
+  }
+
+  // Same visual size whichever font is picked: outline fonts (x-height
+  // ~0.50-0.52) are scaled so lowercase matches AST Premium's 0.421.
+  &.ui-font-toshiba,
+  &[class*='ui-font-monaspace-'],
+  &[class*='ui-font-iosevka-'] {
+    font-size-adjust: 0.421;
+  }
+
+  // Bitmap fonts have a single weight; faux bold smears them
+  &:not([class*='ui-font-']),
+  &.ui-font-ast,
+  &.ui-font-toshiba {
+    &,
+    * {
+      font-weight: normal !important;
+    }
+  }
+}

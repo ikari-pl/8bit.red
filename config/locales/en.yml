@@ -1757,6 +1757,9 @@ en:
     lime: Lime
     orange: Orange
     pink: Pink
+    red: Red
+    smoke: Smoke
+    wine: Wine
   contrast:
     auto: Auto
     high: High
@@ -2529,6 +2532,7 @@ en:
     review_link: Review terms of service
     title: The terms of service of %{domain} are changing
   themes:
+    8bitred: 8bit.red
     default: Mastodon
   time:
     formats:

@@ -1,0 +1,49 @@
+// The 8bit.red colour variants (config/themes.yml `colors`), on top of
+// upstream's design tokens. Each variant sets only the base-* inputs; every
+// other token (panels, fields, borders, hovers) is derived from them in
+// mastodon/tokens/theme. Light/dark/auto and high contrast are upstream's
+// own settings; inline/theme-selection.js turns `auto` into dark or light.
+// Unlike upstream's pale accents with dark labels, 8bit.red buttons are a
+// deep red fill under white labels (>= 6.9:1 in every variant).
+
+@mixin variant($bg, $desktop, $fg, $accent, $link, $danger, $strength: 10%) {
+  --base-color-bg: #{$bg};
+  --base-color-bg-desktop: #{$desktop};
+  --base-color-fg: #{$fg};
+  --base-color-fg-on-accent: #fff;
+  --base-color-fg-accent: #{$link};
+  --base-color-bg-accent: #{$accent};
+  --base-color-danger: #{$danger};
+  --base-highlight-strength: #{$strength};
+}
+
+// Same specificity as upstream's [data-theme-color] rules; this file is
+// loaded after them, so it wins.
+[data-color-scheme='dark'],
+html:not([data-color-scheme]) {
+  &[data-theme-color='red'] {
+    @include variant(#180101, #000, #f2e6e6, #990200, #ff6040, #ff7a66, 14%);
+  }
+
+  &[data-theme-color='wine'] {
+    @include variant(#130808, #070303, #ece2e2, #a3141b, #ff6a5c, #ff7a66, 12%);
+  }
+
+  &[data-theme-color='smoke'] {
+    @include variant(#141111, #0b0a0a, #ece6e4, #c0151d, #ff5f52, #ff7a66, 10%);
+  }
+}
+
+[data-color-scheme='light'] {
+  &[data-theme-color='red'] {
+    @include variant(#fff7f6, #ead3d0, #2a0507, #a80a10, #9f0a0f, #b31800, 10%);
+  }
+
+  &[data-theme-color='wine'] {
+    @include variant(#fcf8f8, #e3d5d5, #2a1416, #9c1a22, #931720, #b31800, 9%);
+  }
+
+  &[data-theme-color='smoke'] {
+    @include variant(#fbfaf9, #dfdbd8, #211d1b, #b3141b, #a5121a, #b31800, 8%);
+  }
+}
