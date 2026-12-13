@@ -1,0 +1,41 @@
+// Refinements carried over from the 4.3 theme review, scoped to the
+// 8bit.red colour variants so upstream's own colours stay stock.
+$variants: "[data-theme-color='red'], [data-theme-color='wine'], [data-theme-color='smoke']";
+
+html:is(#{$variants}) {
+  // Amber focus ring: the brand red vanishes on red buttons
+  --outline-focus-default: 2px solid #ffa902;
+  --retro-field-bg: color-mix(in srgb, var(--color-bg-primary), #000 45%);
+
+  &[data-color-scheme='light'] {
+    --outline-focus-default: 2px solid #9a4a00;
+    --retro-field-bg: color-mix(
+      in srgb,
+      var(--color-bg-primary),
+      var(--color-text-primary) 5%
+    );
+  }
+
+  // Form fields a step darker than the panel they sit on
+  .simple_form,
+  .admin-wrapper {
+    input:not(
+      [type='checkbox'],
+      [type='radio'],
+      [type='submit'],
+      [type='button'],
+      [type='range'],
+      [type='color']
+    ),
+    textarea,
+    select {
+      background-color: var(--retro-field-bg);
+    }
+  }
+
+  // Settings/admin sidebar on its own panel instead of the bare page
+  .admin-wrapper .sidebar-wrapper__inner {
+    background: var(--color-bg-primary);
+    border-inline-end: 1px solid var(--color-border-primary);
+  }
+}
