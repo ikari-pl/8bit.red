@@ -7,7 +7,7 @@
   src:
     local('AcPlus AST PremiumExec'),
     /* url('../fonts/ASTPremium/WebPlus_AST_PremiumExec.woff') format('woff2'),*/
-    url('../fonts/ASTPremium/WebPlus_AST_PremiumExec.woff') format('woff'),
+      url('../fonts/ASTPremium/WebPlus_AST_PremiumExec.woff') format('woff'),
     url('../fonts/ASTPremium/AcPlus_AST_PremiumExec.ttf') format('truetype');
 
   // url('../fonts/ASTPremium/WebPlus_AST_PremiumExec.woff') format('svg');
@@ -17,7 +17,7 @@
 }
 
 @font-face {
-  font-family: "retro-font-hp-150";
+  font-family: 'retro-font-hp-150';
   src:
     local('AcPlus HP 150 re.'),
     url('../fonts/HP150/WebPlus_HP_150_re.woff') format('woff'),
@@ -28,7 +28,7 @@
 }
 
 @font-face {
-  font-family: "retro-font-tandy1k-ii";
+  font-family: 'retro-font-tandy1k-ii';
   src:
     local('AcPlus Tandy1K-II 200L-2y'),
     url('../fonts/Tandy1K-II/AcPlus_Tandy1K-II_200L-2y.ttf') format('woff'),
@@ -51,7 +51,7 @@
 }
 
 @font-face {
-  font-family: "retro-font-vga8x16";
+  font-family: 'retro-font-vga8x16';
   src:
     local('AcPlus IBM VGA 8x16'),
     url('../fonts/VGA8x16/WebPlus_IBM_VGA_8x16.woff') format('woff'),
@@ -62,7 +62,7 @@
 }
 
 @font-face {
-  font-family: "retro-font-vga9x16";
+  font-family: 'retro-font-vga9x16';
   src:
     local('AcPlus IBM VGA 9x16'),
     url('../fonts/VGA9x16/WebPlus_IBM_VGA_9x16.woff') format('woff'),
@@ -85,7 +85,7 @@
 }
 
 @font-face {
-  font-family: "retro-font-petme2y";
+  font-family: 'retro-font-petme2y';
   src:
     local('Pet Me 64 2Y'),
     url('../fonts/C64/PetMe642Y.ttf') format('truetype');

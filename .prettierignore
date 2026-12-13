@@ -83,3 +83,6 @@ AUTHORS.md
 
 # Process a few selected JS files
 !lint-staged.config.js
+
+# Vendored font licences stay verbatim
+app/javascript/fonts/
