@@ -13,8 +13,13 @@ module Trends
     @tags ||= Trends::Tags.new
   end
 
+  # 8bit.red is a small server: upstream's 5 interactions with a 1-hour
+  # half-life leaves the trending posts page empty most of the day.
   def self.statuses
-    @statuses ||= Trends::Statuses.new
+    @statuses ||= Trends::Statuses.new(
+      threshold: ENV.fetch('TRENDS_STATUSES_THRESHOLD', 3).to_i,
+      score_halflife: ENV.fetch('TRENDS_STATUSES_HALFLIFE_HOURS', 6).to_f.hours
+    )
   end
 
   def self.register!(status)
