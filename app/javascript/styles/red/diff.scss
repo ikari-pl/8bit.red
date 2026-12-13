@@ -4,7 +4,11 @@
 // Light variants (red/light.scss) override these
 $color-scheme: dark !default;
 $page-surround-color: $black !default;
-$placeholder-color: mix($ui-primary-color, $simple-background-color, 60%) !default;
+$placeholder-color: mix(
+  $ui-primary-color,
+  $simple-background-color,
+  60%
+) !default;
 
 html {
   scrollbar-color: lighten($ui-base-color, 50%) darken($ui-base-color, 50%);
@@ -90,6 +94,7 @@ $field-border-color: lighten($ui-base-color, 32%) !default;
   .spoiler-input__input,
   .compose-form__modifiers {
     font-size: 1rem;
+
     // not $classic-primary-color: upstream's variables.scss redefines the
     // $classic-* values (without !default) once 'application' is imported,
     // so down here it is Mastodon's blue-grey again
@@ -235,7 +240,9 @@ a:focus-visible {
 
 // 4.3+: leftovers that bypass the palette
 .notification-bar {
-  border-color: var(--background-border-color); // was a blue-grey from $classic-base-color
+  border-color: var(
+    --background-border-color
+  ); // was a blue-grey from $classic-base-color
 }
 
 .compose-form__poll select {

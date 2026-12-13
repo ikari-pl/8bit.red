@@ -1,5 +1,4 @@
 // UI font picker (Preferences › Appearance › Font).
-//
 // The theme's font variables resolve to var(--ui-font), so a single compiled
 // stylesheet serves every font. ApplicationHelper#body_classes adds
 // `ui-font-<key>` to <body>; the matching rule below sets --ui-font. Browsers
@@ -8,21 +7,21 @@
 
 // Monaspace (OFL, https://github.com/githubnext/monaspace) - variable fonts
 @font-face {
-  font-family: 'ui-monaspace-krypton';
+  font-family: ui-monaspace-krypton;
   src: url('../fonts/Monaspace/MonaspaceVar-Krypton.woff2') format('woff2');
   font-weight: 200 800;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'ui-monaspace-neon';
+  font-family: ui-monaspace-neon;
   src: url('../fonts/Monaspace/MonaspaceVar-Neon.woff2') format('woff2');
   font-weight: 200 800;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'ui-monaspace-xenon';
+  font-family: ui-monaspace-xenon;
   src: url('../fonts/Monaspace/MonaspaceVar-Xenon.woff2') format('woff2');
   font-weight: 200 800;
   font-display: swap;
@@ -30,28 +29,28 @@
 
 // Iosevka Aile / Etoile (OFL, https://github.com/be5invis/Iosevka)
 @font-face {
-  font-family: 'ui-iosevka-aile';
+  font-family: ui-iosevka-aile;
   src: url('../fonts/IosevkaAile/IosevkaAile-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'ui-iosevka-aile';
+  font-family: ui-iosevka-aile;
   src: url('../fonts/IosevkaAile/IosevkaAile-Bold.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'ui-iosevka-etoile';
+  font-family: ui-iosevka-etoile;
   src: url('../fonts/IosevkaEtoile/IosevkaEtoile-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'ui-iosevka-etoile';
+  font-family: ui-iosevka-etoile;
   src: url('../fonts/IosevkaEtoile/IosevkaEtoile-Bold.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;

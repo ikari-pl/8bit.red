@@ -1,10 +1,8 @@
 // Shared light-mode base for the 8bit.red themes.
-//
 // A light theme file (red-light.scss etc.) sets the $light-* palette below
 // and imports this file. It follows upstream's mastodon-light: Sass's
 // darken()/lighten() are inverted, so the shared red/diff.scss rules flip to
 // light without being duplicated. Body text is black on near-white.
-//
 //   $light-surface       columns, cards (lightest)
 //   $light-panel         side panels, settings sidebar
 //   $light-surround      page background around the layout
@@ -16,6 +14,7 @@
 //   $light-accent        button fill under white labels
 //   $light-link          links, hashtags, mentions on the surface
 //   $light-focus         focus ring
+
 @use 'sass:color';
 
 $black: #000000;
@@ -76,32 +75,7 @@ $placeholder-color: mix($light-ink-2, $light-surface, 75%);
 
 $emojis-requiring-inversion: 'chains';
 
-// Invert darkened and lightened colors (as upstream mastodon-light does)
-@function darken($color, $amount) {
-  @return hsl(
-    hue($color),
-    color.channel($color, 'saturation', $space: hsl),
-    color.channel($color, 'lightness', $space: hsl) + $amount
-  );
-}
-
-@function lighten($color, $amount) {
-  @return hsl(
-    hue($color),
-    color.channel($color, 'saturation', $space: hsl),
-    color.channel($color, 'lightness', $space: hsl) - $amount
-  );
-}
-
-body {
-  --dropdown-border-color: #{$light-field-border};
-  --dropdown-background-color: #{$white};
-  --modal-border-color: #{$light-field-border};
-  --modal-background-color: var(--background-color-tint);
-  --background-filter: blur(10px);
-  --on-surface-color: #{transparentize($light-ink, 0.92)};
-}
-
+@import 'light-overrides';
 @import 'variables';
 @import '../fonts/VileR';
 @import '../application';

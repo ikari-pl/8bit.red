@@ -20,8 +20,13 @@ $ui-secondary-color: $classic-secondary-color !default; // Lightest
 $ui-highlight-color: $classic-highlight-color !default;
 $ui-button-color: $white !default;
 $ui-button-background-color: $classic-highlight-color !default;
+
 // hover/active fill stays in the theme's orange-red family (crimson leans pink)
-$ui-button-focus-background-color: lighten($classic-highlight-color, 8%) !default;
+$ui-button-focus-background-color: lighten(
+  $classic-highlight-color,
+  8%
+) !default;
+
 // amber ring: >= 4.6:1 on the column, the compose panel and the red buttons alike
 $ui-button-focus-outline-color: $warning-red !default;
 $ui-button-focus-outline: solid 2px $ui-button-focus-outline-color !default;
@@ -36,16 +41,22 @@ $ui-button-secondary-focus-border-color: #d03000 !default;
 $ui-button-secondary-focus-color: $white !default;
 $ui-button-destructive-background-color: $error-red !default;
 $ui-button-destructive-focus-background-color: darken($error-red, 10%) !default;
-$ui-button-icon-hover-background-color: rgba($classic-highlight-color, 40%) !default;
+$ui-button-icon-hover-background-color: rgba(
+  $classic-highlight-color,
+  40%
+) !default;
 $red-500: $error-red !default;
 $red-600: darken($error-red, 10%) !default;
 
 $ui-button-tertiary-color: lighten($classic-highlight-color, 20%) !default;
-$ui-button-tertiary-border-color: lighten($ui-button-tertiary-color, 20%) !default;
+$ui-button-tertiary-border-color: lighten(
+  $ui-button-tertiary-color,
+  20%
+) !default;
+
 // was lighten(tertiary, 30%): pink #ff9a99 under a white label (2.0:1)
 $ui-button-tertiary-focus-background-color: $classic-highlight-color !default;
 $ui-button-tertiary-focus-color: $white !default;
-
 
 // Variables for defaults in UI
 $base-shadow-color: $black !default;
@@ -69,7 +80,10 @@ $ui-highlight-color: $classic-highlight-color !default;
 // Variables for texts
 $primary-text-color: $white !default;
 $darker-text-color: $ui-primary-color !default;
-$dark-text-color: darken($ui-primary-color, 6%) !default; // warm, not neutral grey
+$dark-text-color: darken(
+  $ui-primary-color,
+  6%
+) !default; // warm, not neutral grey
 $secondary-text-color: $ui-secondary-color !default;
 $highlight-text-color: #ff6040 !default; // was saturate($ui-primary-color, 50%)
 $action-button-color: $ui-base-lighter-color !default;

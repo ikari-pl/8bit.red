@@ -1803,6 +1803,9 @@ en:
   tags:
     does_not_match_previous_name: does not match the previous name
   themes:
+    contrast: Mastodon (High contrast)
+    default: Mastodon (Dark)
+    mastodon-light: Mastodon (Light)
     red: 8bit.red Red
     red-auto: 8bit.red Red (automatic)
     red-light: 8bit.red Red (light)
@@ -1812,9 +1815,6 @@ en:
     red-wine: 8bit.red Wine
     red-wine-auto: 8bit.red Wine (automatic)
     red-wine-light: 8bit.red Wine (light)
-    contrast: Mastodon (High contrast)
-    default: Mastodon (Dark)
-    mastodon-light: Mastodon (Light)
     system: Automatic (use system theme)
   time:
     formats:

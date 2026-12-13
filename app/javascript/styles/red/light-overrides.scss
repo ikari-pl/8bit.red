@@ -1,0 +1,29 @@
+// Light-mode functions and custom properties, imported by light.scss before
+// the shared styles (as upstream's mastodon-light/variables.scss does).
+@use 'sass:color';
+
+// Invert darkened and lightened colors (as upstream mastodon-light does)
+@function darken($color, $amount) {
+  @return hsl(
+    hue($color),
+    color.channel($color, 'saturation', $space: hsl),
+    color.channel($color, 'lightness', $space: hsl) + $amount
+  );
+}
+
+@function lighten($color, $amount) {
+  @return hsl(
+    hue($color),
+    color.channel($color, 'saturation', $space: hsl),
+    color.channel($color, 'lightness', $space: hsl) - $amount
+  );
+}
+
+body {
+  --dropdown-border-color: #{$light-field-border};
+  --dropdown-background-color: #{$white};
+  --modal-border-color: #{$light-field-border};
+  --modal-background-color: var(--background-color-tint);
+  --background-filter: blur(10px);
+  --on-surface-color: #{transparentize($light-ink, 0.92)};
+}
